@@ -4,18 +4,22 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>Wreckball City</title>
-  <script>window.WRECKBALL_PLAYTEST = 'v0.4';</script>
-    <script type="module" crossorigin src="./assets/index-BNUBiACc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-f8YOKxTW.css">
+  <script>window.WRECKBALL_PLAYTEST = 'v0.5';</script>
+    <script type="module" crossorigin src="./assets/index-CNNhyLVp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-oNz-jloI.css">
 </head>
 <body>
   <canvas id="game" tabindex="0"></canvas>
   <div id="ui">
     <div id="hud" class="hidden">
       <div class="hud-top">
-        <div class="pill cash txt">$<span id="cashVal">0</span></div>
+        <div class="left-col">
+          <div class="pill cash txt">$<span id="cashVal">0</span></div>
+          <div id="wanted" class="wanted"><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i><i>&#9733;</i></div>
+        </div>
         <div class="timer-wrap">
           <div id="timer" class="txt">60</div>
+          <div id="tbonus" class="tbonus txt"></div>
           <div class="bar city"><div id="cityFill"></div><span id="cityPct">CITY 0%</span></div>
         </div>
         <div class="right-col">
@@ -25,6 +29,8 @@
       <div id="levelBox">
         <div id="lvl" class="txt">LV 1</div>
         <div class="bar xp"><div id="xpFill"></div></div>
+        <div class="bar hp"><div id="hpFill"></div><span>ARMOR</span></div>
+        <div class="bar rage"><div id="rageFill"></div><span id="rageLbl">RAMPAGE</span></div>
       </div>
       <div id="bossBar" class="hidden">
         <div class="txt">TOWER</div>
@@ -35,6 +41,7 @@
       <button id="dashBtn" class="dash" aria-label="Dash"><span>DASH</span></button>
       <div id="joy" class="joy"><div class="knob"></div></div>
     </div>
+    <div id="fx" class="fx"></div>
     <div id="banner" class="banner txt"></div>
     <div id="floaters"></div>
 

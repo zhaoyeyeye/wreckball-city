@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <title>Wreckball City</title>
+  <script>window.WRECKBALL_PLAYTEST = 'v0.4';</script>
+    <script type="module" crossorigin src="./assets/index-BNUBiACc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-f8YOKxTW.css">
+</head>
+<body>
+  <canvas id="game" tabindex="0"></canvas>
+  <div id="ui">
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="pill cash txt">$<span id="cashVal">0</span></div>
+        <div class="timer-wrap">
+          <div id="timer" class="txt">60</div>
+          <div class="bar city"><div id="cityFill"></div><span id="cityPct">CITY 0%</span></div>
+        </div>
+        <div class="right-col">
+          <button id="muteBtn" class="icon-btn" aria-label="Toggle sound">&#9835;</button>
+        </div>
+      </div>
+      <div id="levelBox">
+        <div id="lvl" class="txt">LV 1</div>
+        <div class="bar xp"><div id="xpFill"></div></div>
+      </div>
+      <div id="bossBar" class="hidden">
+        <div class="txt">TOWER</div>
+        <div class="bar"><div id="bossFill"></div></div>
+      </div>
+      <div id="hint"><span id="hintText" class="txt"></span></div>
+      <div id="combo" class="combo txt"></div>
+      <button id="dashBtn" class="dash" aria-label="Dash"><span>DASH</span></button>
+      <div id="joy" class="joy"><div class="knob"></div></div>
+    </div>
+    <div id="banner" class="banner txt"></div>
+    <div id="floaters"></div>
+
+    <div id="title" class="screen">
+      <h1 class="logo"><span class="l1">WRECKBALL</span><span class="l2">CITY</span></h1>
+      <p class="tag txt">Smash the city. Grow bigger. Topple the tower.</p>
+      <div class="tap txt">TAP TO SMASH</div>
+      <p class="hint">Hold &amp; drag or WASD to roll &middot; SPACE / DASH to ram</p>
+    </div>
+
+    <div id="results" class="screen hidden">
+      <div class="panel">
+        <h2 id="resTitle" class="txt">TIME'S UP!</h2>
+        <div class="earned txt">+$<span id="resEarned">0</span></div>
+        <div id="resStats" class="stats"></div>
+        <div class="bank">BANK <b>$<span id="bankVal">0</span></b></div>
+        <div id="shop" class="shop"></div>
+        <button id="againBtn" class="big-btn">SMASH AGAIN &#9654;</button>
+        <button id="statsBtn" class="stats-btn hidden">&#128203; 复制试玩数据，发到群里</button>
+        <textarea id="statsText" class="stats-text hidden" readonly aria-label="Playtest stats"></textarea>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,4 +1,4 @@
-# Wreckball City (playtest build v0.7)
+# Wreckball City (playtest build v0.8)
 
 Roll a spiked wrecking ball through a low-poly city, grow bigger, and topple the tower.
 

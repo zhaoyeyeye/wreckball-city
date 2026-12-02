@@ -1,5 +1,5 @@
-# Wreckball City (playtest build v0.8)
+# Kaiju City Smash (playtest build v0.8.1)
 
-Roll a spiked wrecking ball through a low-poly city, grow bigger, and topple the tower.
+Stomp through a low-poly city as a growing kaiju, outrun the police and tanks, and topple the tower.
 
 This repository only contains the built web game for playtesting.

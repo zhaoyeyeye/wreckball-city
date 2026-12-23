@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>Kaiju City Smash</title>
-  <script>window.WRECKBALL_PLAYTEST = 'v0.18';</script>
-    <script type="module" crossorigin src="./assets/index-D-JnpyiH.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DXCQVkZP.css">
+  <script>window.WRECKBALL_PLAYTEST = 'v0.19';</script>
+    <script type="module" crossorigin src="./assets/index-D29xIECL.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D5kzIE-Y.css">
 </head>
 <body>
   <canvas id="game" tabindex="0"></canvas>
@@ -97,16 +97,26 @@
 
     <div id="results" class="screen hidden">
       <div class="panel">
+        <!-- v0.19：矮屏（横屏手机、小窗口）时 res-sum 和 res-shop 左右并排，不用往下滑就能升级 -->
+        <div class="res-top">
+        <div id="resSum" class="res-sum">
+        <canvas id="resMug" class="res-mug mug hidden" width="320" height="320"></canvas>
         <h2 id="resTitle" class="txt">TIME'S UP!</h2>
         <div class="earned txt">+$<span id="resEarned">0</span></div>
         <div class="bank"><span data-i18n="BANK">BANK</span> <b>$<span id="bankVal">0</span></b></div>
         <!-- 第四批：升官那一刻放在存款下面（以前只盖在商店下面的通缉令上，要往下滑才看得见） -->
         <div id="rankStrip" class="rank-strip hidden"></div>
+        <!-- v0.19：怪兽对决的结果（赢了解锁谁 / 没打完下局复仇战） -->
+        <div id="rivalStrip" class="rival-strip hidden"></div>
         <button id="dblBtn" class="dbl-btn hidden"></button>
         <div id="dailyNext" class="tmrw"></div>
+        </div>
+        <div class="res-shop">
         <!-- v0.18：商店紧接在存款下面（评委：以前在最底下，手机上还被按钮挡住，玩家不升级就开下一局） -->
-        <div class="sec-title" data-i18n="UPGRADES">UPGRADES</div>
+        <div class="sec-title"><span data-i18n="UPGRADES">UPGRADES</span><small id="holdTip" class="hold-tip hidden" data-i18n="hold to buy fast">hold to buy fast</small></div>
         <div id="shop" class="shop"></div>
+        </div>
+        </div>
         <!-- 第四批：头条从最上面挪到商店下面（720p 电脑上它把第一排升级的价格挤到按钮底下） -->
         <div id="headline" class="headline"></div>
         <div id="legend" class="legend"></div>
@@ -122,6 +132,7 @@
         <div class="sec-title" data-i18n="CITY">CITY</div>
         <div id="cities" class="cities"></div>
         <div class="again-bar">
+          <div id="nextUp" class="next-up hidden"></div>
           <button id="againBtn" class="big-btn"><span data-i18n="SMASH AGAIN">SMASH AGAIN</span> <svg class="btn-tri" viewBox="0 0 12 14" aria-hidden="true"><path d="M1.5 1.2l9.5 5.8-9.5 5.8z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg></button>
         </div>
       </div>

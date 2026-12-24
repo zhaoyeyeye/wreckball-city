@@ -4,9 +4,9 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
   <title>Kaiju City Smash</title>
-  <script>window.WRECKBALL_PLAYTEST = 'v0.19';</script>
-    <script type="module" crossorigin src="./assets/index-D29xIECL.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D5kzIE-Y.css">
+  <script>window.WRECKBALL_PLAYTEST = 'v0.20';</script>
+    <script type="module" crossorigin src="./assets/index-mu1TZxGY.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DSYDwovB.css">
 </head>
 <body>
   <canvas id="game" tabindex="0"></canvas>
@@ -29,7 +29,7 @@
           <!-- v0.18：Boss 血条挪到计时器下面、变窄（以前横在屏幕上方正中，正好挡住开过来的冰淇淋车） -->
           <div id="bossBar" class="hidden">
             <div class="txt">TOWER</div>
-            <div class="bar"><div id="bossFill"></div></div>
+            <div class="bar"><i id="bossGhost" class="ghost"></i><div id="bossFill"></div></div>
           </div>
         </div>
         <div class="right-col">
@@ -38,24 +38,31 @@
         </div>
       </div>
       <div id="skillBar" class="skillbar" data-label="AUTO POWERS" data-i18n-label="AUTO POWERS"></div>
+      <!-- v0.20：等级是一个圆环（一圈 = 到下一级的经验），右边是体型、护甲、狂暴 -->
       <div id="levelBox">
-        <div id="lvl" class="txt">LV 1</div>
-        <div class="bar xp"><div id="xpFill"></div></div>
-        <div class="bar hp"><div id="hpFill"></div><span data-i18n="ARMOR">ARMOR</span></div>
-        <div class="bar rage"><div id="rageFill"></div><span id="rageLbl">RAMPAGE</span></div>
+        <div id="lvRing" class="lv-ring"><small>LV</small><b id="lvNum">1</b></div>
+        <div class="lv-col">
+          <div id="lvl" class="txt"></div>
+          <div class="bar hp"><div id="hpFill"></div><span data-i18n="ARMOR">ARMOR</span></div>
+          <div class="bar rage"><div id="rageFill"></div><span id="rageLbl">RAMPAGE</span></div>
+        </div>
       </div>
       <div id="hint"><span id="hintText" class="txt"></span></div>
       <div id="combo" class="combo txt"></div>
-      <button id="dashBtn" class="dash" aria-label="Dash"><span data-i18n="DASH">DASH</span></button>
+      <!-- v0.20：招牌大招（攒满会发光，点一下 / 按 E 释放） -->
+      <button id="ultBtn" class="ult" aria-label="Ultimate"><i class="u-ring"></i><span id="ultIco" class="u-ico"></span><b id="ultKey" class="u-key">E</b></button>
+      <div id="ultTip" class="ult-tip"></div>
+      <button id="dashBtn" class="dash" aria-label="Dash"><svg viewBox="0 0 38 30" aria-hidden="true"><path d="M3 3h9.5l10 12-10 12H3l10-12zM18.5 3H28l10 12-10 12h-9.5l10-12z" fill="#fff" /></svg><span data-i18n="DASH">DASH</span><b id="dashKey" class="u-key hidden" data-i18n="SPACE">SPACE</b></button>
       <div id="joy" class="joy"><div class="knob"></div></div>
     </div>
     <div id="fx" class="fx"></div>
     <div id="letterbox"><i></i><i></i></div>
+    <div id="ultName" class="ult-name" aria-hidden="true"></div>
     <div id="banner" class="banner txt"></div>
 
     <div id="title" class="screen">
       <div class="ttop">
-        <h1 class="logo"><span class="l1">KAIJU</span><span class="l2">CITY SMASH</span></h1>
+        <h1 class="logo"><img src="./logo.webp" width="1160" height="534" alt="Kaiju City Smash" draggable="false" /></h1>
         <p class="tag txt" data-i18n="Stomp the city. Grow huge. Topple the tower.">Stomp the city. Grow huge. Topple the tower.</p>
       </div>
       <div class="seg lang-seg title-lang" aria-label="Language"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
